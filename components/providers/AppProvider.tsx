@@ -20,6 +20,7 @@ import {
   type RecentEntry,
 } from '@/lib/storage';
 import { getTranslations, type TranslationDict } from '@/lib/translations';
+import { useDisplayMode, type DisplayModeState } from '@/hooks/useDisplayMode';
 
 interface AppContextValue {
   locale: Locale;
@@ -47,6 +48,7 @@ interface AppContextValue {
   toast: (message: string, variant?: ToastMessage['variant']) => void;
   dismissToast: (id: string) => void;
   hydrated: boolean;
+  displayMode: DisplayModeState;
 }
 
 const AppContext = createContext<AppContextValue | null>(null);
@@ -60,6 +62,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [searchHistory, setSearchHistory] = useState<string[]>([]);
   const [commandOpen, setCommandOpen] = useState(false);
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
+  const displayMode = useDisplayMode(settings.glassExperience);
 
   useEffect(() => {
     const id = window.setTimeout(() => {
@@ -233,6 +236,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       toast,
       dismissToast,
       hydrated,
+      displayMode,
     }),
     [
       settings,
@@ -258,6 +262,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       toast,
       dismissToast,
       hydrated,
+      displayMode,
     ]
   );
 

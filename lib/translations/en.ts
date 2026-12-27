@@ -173,6 +173,15 @@ export const en = {
     resetAllDesc: 'Removes favorites, history, search terms, and resets settings to defaults.',
     allCleared: 'All local data reset.',
     confirmReset: 'Click again to confirm full reset',
+    glassTitle: 'Liquid Glass experience',
+    glassDesc:
+      'Translucent layered surfaces and floating mobile navigation, tuned automatically when launched from your iPhone Home Screen.',
+    glassAuto: 'Auto',
+    glassOn: 'On',
+    glassOff: 'Off',
+    glassModeStandalone: 'Currently active: Home Screen standalone mode.',
+    glassModeBrowser: 'Currently viewing in regular browser mode.',
+    glassReducedTransparency: 'System Reduce Transparency is enabled; opaque surfaces are used for legibility.',
   },
   notFound: {
     title: 'Page not found',

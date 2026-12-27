@@ -5,6 +5,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
   defaultUsdToKhr: 4100,
   reduceMotion: false,
   showKhmerSubtitles: false,
+  glassExperience: 'auto',
 };
 
 const KEYS = {
@@ -116,11 +117,16 @@ export function loadSettings(): AppSettings {
     typeof raw.defaultUsdToKhr === 'number' && Number.isFinite(raw.defaultUsdToKhr) && raw.defaultUsdToKhr > 0
       ? raw.defaultUsdToKhr
       : DEFAULT_SETTINGS.defaultUsdToKhr;
+  const glassExperience =
+    raw.glassExperience === 'on' || raw.glassExperience === 'off' || raw.glassExperience === 'auto'
+      ? raw.glassExperience
+      : DEFAULT_SETTINGS.glassExperience;
   return {
     locale,
     defaultUsdToKhr,
     reduceMotion: Boolean(raw.reduceMotion),
     showKhmerSubtitles: Boolean(raw.showKhmerSubtitles),
+    glassExperience,
   };
 }
 

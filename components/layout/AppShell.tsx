@@ -6,6 +6,7 @@ import { MotionConfig } from 'motion/react';
 import { AppProvider, useApp } from '@/components/providers/AppProvider';
 import { SiteHeader } from './SiteHeader';
 import { SiteFooter } from './SiteFooter';
+import { StandaloneDock } from './StandaloneDock';
 import { ToastContainer } from '@/components/common/ToastContainer';
 import { PWARegistrar } from '@/components/common/PWARegistrar';
 
@@ -23,6 +24,7 @@ function InnerShell({ children }: { children: React.ReactNode }) {
         <SiteHeader />
         <main className="flex-1">{children}</main>
         <SiteFooter />
+        <StandaloneDock />
         {commandOpen && <CommandPalette />}
         <PWARegistrar />
         <ToastContainer />

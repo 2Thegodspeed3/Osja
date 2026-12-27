@@ -9,7 +9,7 @@ import { BrandLogo } from '@/components/common/BrandLogo';
 const CREATOR_FACEBOOK_URL = 'https://www.facebook.com/share/1FNTASFSpL/?mibextid=wwXIfr';
 
 export function SiteFooter() {
-  const { locale, setLocale, t } = useApp();
+  const { locale, setLocale, t, displayMode } = useApp();
 
   return (
     <footer className="relative mt-24 border-t border-[#262230] bg-[#0B0A10]">
@@ -17,7 +17,13 @@ export function SiteFooter() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#8B5CF6]/45 to-transparent"
       />
-      <div className="mx-auto max-w-[1280px] px-4 py-14 sm:px-6 lg:px-8">
+      <div
+        className={`mx-auto max-w-[1280px] pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] pt-14 sm:px-6 lg:px-8 lg:pb-14 ${
+          displayMode.effectiveGlass
+            ? 'pb-[calc(6.25rem+env(safe-area-inset-bottom))]'
+            : 'pb-[calc(3.5rem+env(safe-area-inset-bottom))]'
+        }`}
+      >
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div className="min-w-0">
             <Link

@@ -87,7 +87,7 @@ export function CommandPalette() {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.15 }}
           onClick={closePalette}
-          className="fixed inset-0 z-[90] flex items-start justify-center bg-black/75 px-4 pt-[12vh] backdrop-blur-md"
+          className="fixed inset-0 z-[90] flex items-start justify-center bg-black/72 px-[max(1rem,env(safe-area-inset-left))] pt-[max(10vh,calc(env(safe-area-inset-top)+1rem))] pb-[max(1rem,env(safe-area-inset-bottom))] pr-[max(1rem,env(safe-area-inset-right))] backdrop-blur-md"
         >
           <motion.div
             initial={{ opacity: 0, scale: 0.97, y: -8 }}
@@ -96,9 +96,9 @@ export function CommandPalette() {
             transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
             onClick={(e) => e.stopPropagation()}
             onKeyDown={handleKeyDown}
-            className="w-full max-w-xl overflow-hidden rounded-2xl border border-[#262230] bg-[#111018]/95 shadow-[0_30px_90px_-20px_rgba(0,0,0,0.9),0_0_40px_-18px_rgba(139,92,246,0.35)] backdrop-blur-xl"
+            className="osja-glass-sheet w-full max-w-xl overflow-hidden rounded-[22px]"
           >
-            <div className="flex items-center gap-3 border-b border-[#262230] px-4 py-3.5">
+            <div className="flex items-center gap-3 border-b border-white/10 px-4 py-3.5">
               <Search className="h-4.5 w-4.5 shrink-0 text-[#A78BFA]" />
               <input
                 ref={inputRef}
@@ -125,9 +125,17 @@ export function CommandPalette() {
                 type="button"
                 onClick={closePalette}
                 aria-label="Close search"
-                className="rounded border border-[#262230] bg-[#0B0A10] px-1.5 py-0.5 font-mono text-[11px] text-[#92909F] transition-colors hover:border-[#373147] hover:text-[#F5F5F7]"
+                className="hidden rounded border border-[#262230] bg-[#0B0A10] px-1.5 py-0.5 font-mono text-[11px] text-[#92909F] transition-colors hover:border-[#373147] hover:text-[#F5F5F7] sm:inline-flex"
               >
                 Esc
+              </button>
+              <button
+                type="button"
+                onClick={closePalette}
+                aria-label="Close search"
+                className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[#92909F] transition-colors hover:bg-white/[0.08] hover:text-[#F5F5F7] sm:hidden"
+              >
+                <X className="h-4 w-4" />
               </button>
             </div>
 
@@ -159,7 +167,7 @@ export function CommandPalette() {
               </div>
             )}
 
-            <div className="max-h-[52vh] overflow-y-auto p-2">
+            <div className="max-h-[min(52vh,58dvh)] overflow-y-auto p-2">
               {results.length === 0 ? (
                 <div className="px-4 py-10 text-center">
                   <p className="text-sm font-medium text-[#F5F5F7]">{t.search.noResults}</p>
@@ -210,7 +218,7 @@ export function CommandPalette() {
               )}
             </div>
 
-            <div className="border-t border-[#262230] bg-[#0B0A10]/60 px-4 py-2 text-xs text-[#6F6C7D]">
+            <div className="border-t border-white/10 bg-black/25 px-4 py-2 text-xs text-[#8D8A9C]">
               {t.search.pressEnter}
             </div>
           </motion.div>

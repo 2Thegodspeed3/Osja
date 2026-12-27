@@ -1,29 +1,34 @@
 import type { NextConfig } from 'next';
+import { PHASE_DEVELOPMENT_SERVER } from 'next/constants';
 
-const nextConfig: NextConfig = {
-  reactStrictMode: true,
-  eslint: {
-    ignoreDuringBuilds: true,
-  },
-  typescript: {
-    ignoreBuildErrors: false,
-  },
-  images: {
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'picsum.photos',
-        port: '',
-        pathname: '/**',
-      },
-    ],
-  },
-  ...(process.env.VERCEL ? {} : { output: 'standalone' }),
-  transpilePackages: ['motion'],
-  experimental: {
-    optimizePackageImports: ['lucide-react', 'motion'],
-    webpackMemoryOptimizations: true,
-  },
+export default function nextConfig(phase: string): NextConfig {
+  const isDev = phase === PHASE_DEVELOPMENT_SERVER;
+
+  return {
+    distDir: isDev ? '.next-dev' : '.next',
+    reactStrictMode: true,
+    eslint: {
+      ignoreDuringBuilds: true,
+    },
+    typescript: {
+      ignoreBuildErrors: false,
+    },
+    images: {
+      remotePatterns: [
+        {
+          protocol: 'https',
+          hostname: 'picsum.photos',
+          port: '',
+          pathname: '/**',
+        },
+      ],
+    },
+    ...(process.env.NEXT_STANDALONE === '1' ? { output: 'standalone' } : {}),
+    transpilePackages: ['motion'],
+    experimental: {
+      optimizePackageImports: ['lucide-react', 'motion'],
+      webpackMemoryOptimizations: true,
+    },
   onDemandEntries: {
     maxInactiveAge: 120 * 1000,
     pagesBufferLength: 4,
@@ -73,6 +78,5 @@ const nextConfig: NextConfig = {
     };
     return config;
   },
-};
-
-export default nextConfig;
+  };
+}

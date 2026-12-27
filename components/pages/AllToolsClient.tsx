@@ -57,7 +57,7 @@ export function AllToolsClient() {
       </div>
 
       {/* Controls */}
-      <div className="mb-4 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+      <div className="osja-glass-toolbar mb-5 flex flex-col gap-3 rounded-2xl p-3 sm:p-3.5 lg:flex-row lg:items-center lg:justify-between">
         <div className="relative w-full min-w-0 max-w-md flex-1">
           <Search className="pointer-events-none absolute left-3.5 top-1/2 z-10 h-4 w-4 -translate-y-1/2 text-[#A78BFA]" />
           <input
@@ -66,14 +66,14 @@ export function AllToolsClient() {
             onChange={(e) => setQuery(e.target.value)}
             placeholder={t.hero.searchPlaceholder}
             aria-label={t.hero.searchPlaceholder}
-            className="ot-input h-10 w-full pl-10 pr-9"
+            className="ot-input h-10 w-full rounded-xl pl-10 pr-9"
           />
           {query && (
             <button
               type="button"
               onClick={() => setQuery('')}
               aria-label={t.search.clearSearch}
-              className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1 text-[#92909F] transition-colors hover:text-[#F5F5F7]"
+              className="absolute right-2 top-1/2 -translate-y-1/2 rounded-lg p-1 text-[#92909F] transition-colors hover:bg-white/10 hover:text-[#F5F5F7]"
             >
               <X className="h-4 w-4" />
             </button>
@@ -81,10 +81,10 @@ export function AllToolsClient() {
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <span className="font-mono text-xs text-[#92909F] tabular-nums whitespace-nowrap">
+          <span className="font-mono text-xs text-[#A9A7B8] tabular-nums whitespace-nowrap">
             {filtered.length} {t.sections.toolsCount}
           </span>
-          <div className="inline-flex items-center gap-1 rounded-lg border border-[#262230] bg-[#111018] p-1">
+          <div className="osja-glass-control inline-flex items-center gap-1 rounded-xl p-1">
             {(
               [
                 ['popular', t.search.sortPopular],
@@ -96,10 +96,10 @@ export function AllToolsClient() {
                 key={value}
                 type="button"
                 onClick={() => setSort(value)}
-                className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors whitespace-nowrap ${
+                className={`min-h-[32px] rounded-lg px-3 py-1 text-xs font-medium transition-all whitespace-nowrap ${
                   sort === value
-                    ? 'bg-[#171522] text-[#F5F5F7] ring-1 ring-[#8B5CF6]/35'
-                    : 'text-[#92909F] hover:text-[#E5E7F2]'
+                    ? 'osja-glass-pill-active text-[#FFFFFF]'
+                    : 'text-[#9E9CAD] hover:text-[#F5F5F7]'
                 }`}
               >
                 {label}

@@ -5,12 +5,17 @@ import { AnimatePresence, motion } from 'motion/react';
 import { useApp } from '@/components/providers/AppProvider';
 
 export function ToastContainer() {
-  const { toasts, dismissToast } = useApp();
+  const { toasts, dismissToast, displayMode } = useApp();
+
+  const bottomOffset =
+    displayMode.effectiveGlass && !displayMode.keyboardOpen
+      ? 'bottom-[calc(5rem+env(safe-area-inset-bottom))] lg:bottom-5'
+      : 'bottom-[max(1rem,env(safe-area-inset-bottom))] sm:bottom-5';
 
   return (
     <div
       aria-live="polite"
-      className="pointer-events-none fixed bottom-4 left-4 right-4 z-[100] flex flex-col gap-2 sm:bottom-5 sm:left-auto sm:right-5 sm:max-w-sm"
+      className={`pointer-events-none fixed left-[max(1rem,env(safe-area-inset-left))] right-[max(1rem,env(safe-area-inset-right))] z-[100] flex flex-col gap-2 sm:left-auto sm:right-5 sm:max-w-sm ${bottomOffset}`}
     >
       <AnimatePresence>
         {toasts.map((item) => (
@@ -20,7 +25,7 @@ export function ToastContainer() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.96 }}
             transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-            className="pointer-events-auto flex items-center gap-2.5 rounded-xl border border-[#262230] bg-[#111018]/92 px-3.5 py-2.5 text-sm text-[#F5F5F7] shadow-[0_18px_45px_-12px_rgba(0,0,0,0.85),0_0_24px_-12px_rgba(139,92,246,0.3)] backdrop-blur-xl"
+            className="osja-glass-sheet pointer-events-auto flex items-center gap-2.5 rounded-2xl px-3.5 py-2.5 text-sm text-[#F5F5F7]"
           >
             {item.variant === 'success' && (
               <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />

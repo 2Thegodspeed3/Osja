@@ -138,11 +138,14 @@ export interface CategoryDefinition {
   accent: string;
 }
 
+export type GlassExperience = 'auto' | 'on' | 'off';
+
 export interface AppSettings {
   locale: Locale;
   defaultUsdToKhr: number;
   reduceMotion: boolean;
   showKhmerSubtitles: boolean;
+  glassExperience: GlassExperience;
 }
 
 export interface ToastMessage {

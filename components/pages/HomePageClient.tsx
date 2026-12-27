@@ -51,7 +51,7 @@ export function HomePageClient() {
           >
             {/* OSJA geometric emblem centerpiece */}
             <div className="mb-7 flex justify-center">
-              <div className="relative flex items-center justify-center rounded-[28px] p-2 ring-1 ring-[#E5E7F2]/10 bg-[#0A0A0E]/80">
+              <div className="osja-glass-bar relative flex items-center justify-center rounded-[28px] p-2">
                 <BrandLogo size={84} glow priority />
               </div>
             </div>
@@ -73,7 +73,7 @@ export function HomePageClient() {
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder={t.hero.searchPlaceholder}
                   aria-label={t.hero.searchPlaceholder}
-                  className="h-12 w-full rounded-xl border border-[#262230] bg-[#0B0A10]/90 pl-11 pr-24 text-sm text-[#F5F5F7] placeholder:text-[#6F6C7D] shadow-[0_8px_32px_-16px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(229,231,242,0.04)] backdrop-blur-md transition-all duration-150 hover:border-[#373147] focus:border-[#8B5CF6] focus:outline-none focus:ring-2 focus:ring-[#8B5CF6]/25"
+                  className="osja-glass-control h-12 w-full rounded-2xl pl-11 pr-24 text-sm text-[#F5F5F7] placeholder:text-[#7E7B8C] focus:border-[#8B5CF6] focus:outline-none focus:ring-2 focus:ring-[#8B5CF6]/25"
                 />
                 {query ? (
                   <button

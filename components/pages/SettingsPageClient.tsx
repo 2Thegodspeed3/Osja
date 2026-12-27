@@ -6,7 +6,7 @@ import { useApp } from '@/components/providers/AppProvider';
 import { PWAInstallButton } from '@/components/common/PWAInstallButton';
 
 export function SettingsPageClient() {
-  const { locale, setLocale, settings, updateSettings, clearHistory, resetAllData, t, toast } =
+  const { locale, setLocale, settings, updateSettings, clearHistory, resetAllData, t, toast, displayMode } =
     useApp();
   const [draftRate, setDraftRate] = useState<string | null>(null);
   const rateInput = draftRate ?? String(settings.defaultUsdToKhr);
@@ -62,6 +62,53 @@ export function SettingsPageClient() {
               >
                 ខ្មែរ
               </button>
+            </div>
+          </div>
+        </section>
+
+        {/* Liquid Glass appearance */}
+        <section className="ot-card p-6">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="min-w-0">
+              <h2 className="text-base font-semibold text-[#F5F5F7]">{t.settings.glassTitle}</h2>
+              <p className="mt-1 text-sm text-[#92909F]">{t.settings.glassDesc}</p>
+              <p className="mt-2 text-xs text-[#A9A7B8]">
+                {displayMode.prefersReducedTransparency
+                  ? t.settings.glassReducedTransparency
+                  : displayMode.isStandalone
+                    ? t.settings.glassModeStandalone
+                    : t.settings.glassModeBrowser}
+              </p>
+            </div>
+            <div
+              role="group"
+              aria-label={t.settings.glassTitle}
+              className="osja-glass-control inline-flex shrink-0 items-center gap-1 rounded-xl p-1"
+            >
+              {(
+                [
+                  ['auto', t.settings.glassAuto],
+                  ['on', t.settings.glassOn],
+                  ['off', t.settings.glassOff],
+                ] as const
+              ).map(([value, label]) => {
+                const active = settings.glassExperience === value;
+                return (
+                  <button
+                    key={value}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => updateSettings({ glassExperience: value })}
+                    className={`min-h-[36px] rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-all whitespace-nowrap ${
+                      active
+                        ? 'osja-glass-pill-active text-[#FFFFFF]'
+                        : 'text-[#9E9CAD] hover:text-[#F5F5F7]'
+                    }`}
+                  >
+                    {label}
+                  </button>
+                );
+              })}
             </div>
           </div>
         </section>

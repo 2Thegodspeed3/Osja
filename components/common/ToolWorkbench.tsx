@@ -96,10 +96,10 @@ export function ToolWorkbench({ tool, children }: ToolWorkbenchProps) {
             type="button"
             onClick={() => toggleFavorite(tool.id)}
             aria-pressed={fav}
-            className={`inline-flex shrink-0 items-center gap-2 rounded-lg border px-3.5 py-2 text-xs font-semibold transition-all whitespace-nowrap ${
+            className={`inline-flex min-h-[40px] shrink-0 items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold transition-all whitespace-nowrap ${
               fav
-                ? 'border-rose-400/35 bg-rose-400/12 text-rose-300 hover:bg-rose-400/18'
-                : 'border-[#262230] bg-[#111018] text-[#E5E7F2] hover:border-[#8B5CF6]/45 hover:bg-[#171522]'
+                ? 'border border-rose-400/40 bg-rose-400/15 text-rose-200 backdrop-blur-md hover:bg-rose-400/22'
+                : 'osja-glass-control text-[#E5E7F2] hover:text-[#FFFFFF]'
             }`}
           >
             <Heart className="h-4 w-4" fill={fav ? 'currentColor' : 'none'} />
