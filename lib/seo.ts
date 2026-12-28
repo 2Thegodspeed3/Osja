@@ -46,7 +46,7 @@ export function getSiteUrl(): string {
 
 export function absoluteUrl(path = '/'): string {
   const base = getSiteUrl();
-  if (!path || path === '/') return base;
+  if (!path || path === '/') return `${base}/`;
   const normalized = path.startsWith('/') ? path : `/${path}`;
   return `${base}${normalized.replace(/\/+$/, '')}`;
 }
@@ -380,7 +380,12 @@ export function createPageMetadata({
       card: 'summary_large_image',
       title,
       description,
-      images: [absoluteUrl(DEFAULT_OG_IMAGE)],
+      images: [
+        {
+          url: absoluteUrl(DEFAULT_OG_IMAGE),
+          alt: title.includes(SITE_TAGLINE) ? title : `${title} — ${SITE_TAGLINE}`,
+        },
+      ],
     },
   };
 }
@@ -390,8 +395,9 @@ export function buildOrganizationJsonLd() {
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
+    '@id': `${siteUrl}/#organization`,
     name: SITE_NAME,
-    url: siteUrl,
+    url: `${siteUrl}/`,
     logo: {
       '@type': 'ImageObject',
       url: absoluteUrl(SITE_LOGO_PATH),
@@ -407,12 +413,16 @@ export function buildWebSiteJsonLd() {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
+    '@id': `${siteUrl}/#website`,
     name: SITE_NAME,
-    alternateName: 'OSJA Online Tools',
-    url: siteUrl,
+    alternateName: 'OSJA Tools',
+    url: `${siteUrl}/`,
     description:
       'Free, privacy-first online tools in English and Khmer for PDFs, images, audio, video, text, developers, calculators, design, social media, and Cambodia utilities.',
     inLanguage: ['en', 'km'],
+    publisher: {
+      '@id': `${siteUrl}/#organization`,
+    },
     potentialAction: {
       '@type': 'SearchAction',
       target: {
@@ -425,11 +435,12 @@ export function buildWebSiteJsonLd() {
 }
 
 export function buildHomeSoftwareAppJsonLd() {
+  const siteUrl = getSiteUrl();
   return {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
     name: SITE_NAME,
-    url: getSiteUrl(),
+    url: `${siteUrl}/`,
     applicationCategory: 'UtilitiesApplication',
     operatingSystem: 'All',
     browserRequirements: 'Requires a modern web browser with JavaScript enabled.',
@@ -496,8 +507,9 @@ export function buildCollectionPageJsonLd({
     inLanguage: ['en', 'km'],
     isPartOf: {
       '@type': 'WebSite',
+      '@id': `${getSiteUrl()}/#website`,
       name: SITE_NAME,
-      url: getSiteUrl(),
+      url: `${getSiteUrl()}/`,
     },
   };
 }

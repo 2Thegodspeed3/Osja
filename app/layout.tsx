@@ -10,7 +10,6 @@ import {
   SITE_TAGLINE,
   absoluteUrl,
   buildOrganizationJsonLd,
-  buildWebSiteJsonLd,
   getSiteUrl,
 } from '@/lib/seo';
 
@@ -37,7 +36,7 @@ const khmer = localFont({
 
 const DEFAULT_TITLE = 'OSJA — Everything you need. One place.';
 const DEFAULT_DESCRIPTION =
-  'Discover a growing collection of useful digital tools designed to make everyday tasks simpler, faster, and more accessible. Free and privacy-first in English and Khmer.';
+  'Discover a growing collection of useful digital tools designed to make everyday tasks simpler, faster, and more accessible in English and Khmer.';
 
 export const viewport: Viewport = {
   themeColor: '#050507',
@@ -69,7 +68,7 @@ export const metadata: Metadata = {
     'browser tools',
     'OSJA',
   ],
-  authors: [{ name: SITE_NAME, url: getSiteUrl() }],
+  authors: [{ name: SITE_NAME, url: absoluteUrl('/') }],
   creator: SITE_NAME,
   publisher: SITE_NAME,
   formatDetection: {
@@ -93,13 +92,10 @@ export const metadata: Metadata = {
     statusBarStyle: 'black-translucent',
     title: SITE_NAME,
   },
-  other: {
-    'mobile-web-app-capable': 'yes',
-  },
   icons: {
     icon: [
+      { url: '/favicon.ico', sizes: '16x16 32x32 48x48', type: 'image/x-icon' },
       { url: '/favicon.svg', type: 'image/svg+xml' },
-      { url: '/favicon.ico', sizes: '48x48' },
       { url: '/favicon-48x48.png', sizes: '48x48', type: 'image/png' },
       { url: '/favicon-96x96.png', sizes: '96x96', type: 'image/png' },
       { url: '/favicon-144x144.png', sizes: '144x144', type: 'image/png' },
@@ -111,7 +107,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: DEFAULT_TITLE,
     description: DEFAULT_DESCRIPTION,
-    url: getSiteUrl(),
+    url: absoluteUrl('/'),
     siteName: SITE_NAME,
     type: 'website',
     locale: 'en_US',
@@ -129,7 +125,12 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: DEFAULT_TITLE,
     description: DEFAULT_DESCRIPTION,
-    images: [absoluteUrl(DEFAULT_OG_IMAGE)],
+    images: [
+      {
+        url: absoluteUrl(DEFAULT_OG_IMAGE),
+        alt: `${SITE_NAME} — ${SITE_TAGLINE}`,
+      },
+    ],
   },
 };
 
@@ -143,7 +144,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     >
       <body suppressHydrationWarning>
         <JsonLd data={buildOrganizationJsonLd()} />
-        <JsonLd data={buildWebSiteJsonLd()} />
         <AppShell>{children}</AppShell>
         <Analytics />
       </body>

@@ -3,6 +3,7 @@ import { HomePageClient } from '@/components/pages/HomePageClient';
 import { JsonLd } from '@/components/common/JsonLd';
 import {
   buildHomeSoftwareAppJsonLd,
+  buildWebSiteJsonLd,
   createPageMetadata,
 } from '@/lib/seo';
 
@@ -26,6 +27,7 @@ export const metadata: Metadata = createPageMetadata({
 export default function HomePage() {
   return (
     <>
+      <JsonLd data={buildWebSiteJsonLd()} />
       <JsonLd data={buildHomeSoftwareAppJsonLd()} />
       <HomePageClient />
     </>
