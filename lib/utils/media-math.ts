@@ -85,7 +85,7 @@ export function extractFilenameFromUrl(urlString: string, contentDisposition?: s
 }
 
 export function isPublicIp(ip: string): boolean {
-  const clean = ip.trim().toLowerCase().replace(/^\\[|\\]$/g, '');
+  const clean = ip.trim().toLowerCase().replace(/^\[|\]$/g, '');
   if (!clean) return false;
 
   if (clean.includes(':')) {
