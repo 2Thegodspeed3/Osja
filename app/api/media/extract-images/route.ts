@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { validateExternalHttpUrl } from '@/lib/utils/media-math';
-import { readCappedBytes, safeFetchPublic } from '@/lib/server/url-safety';
+import { readCappedBytes, readJsonBody, RequestBodyTooLargeError, safeFetchPublic } from '@/lib/server/url-safety';
 
 export const runtime = 'nodejs';
 
@@ -23,13 +23,20 @@ function resolveCandidate(raw: string, base: string): string | null {
 export async function POST(req: NextRequest) {
   let rawUrl = '';
   try {
-    const body = (await req.json()) as { url?: unknown };
+    const body = await readJsonBody<{ url?: unknown }>(req);
     if (typeof body.url !== 'string') {
       return NextResponse.json({ error: 'Please provide a public webpage URL.' }, { status: 400 });
     }
     rawUrl = body.url.trim();
-  } catch {
-    return NextResponse.json({ error: 'Invalid JSON request body.' }, { status: 400 });
+    if (rawUrl.length > 2048) {
+      return NextResponse.json({ error: 'URL is too long.' }, { status: 400 });
+    }
+  } catch (error) {
+    const tooLarge = error instanceof RequestBodyTooLargeError;
+    return NextResponse.json(
+      { error: tooLarge ? error.message : 'Invalid JSON request body.' },
+      { status: tooLarge ? 413 : 400 }
+    );
   }
 
   try {

@@ -108,3 +108,45 @@ export async function readCappedBytes(response: Response, maxBytes: number): Pro
   }
   return out;
 }
+
+export class RequestBodyTooLargeError extends Error {
+  constructor() {
+    super('Request body exceeds the allowed size.');
+    this.name = 'RequestBodyTooLargeError';
+  }
+}
+
+export async function readJsonBody<T>(request: Request, maxBytes = 16 * 1024): Promise<T> {
+  const declaredLength = request.headers.get('content-length');
+  if (declaredLength && /^\d+$/.test(declaredLength) && Number(declaredLength) > maxBytes) {
+    throw new RequestBodyTooLargeError();
+  }
+  if (!request.body) throw new Error('Request body is required.');
+
+  const reader = request.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      if (!value) continue;
+      total += value.byteLength;
+      if (total > maxBytes) {
+        await reader.cancel();
+        throw new RequestBodyTooLargeError();
+      }
+      chunks.push(value);
+    }
+  } finally {
+    reader.releaseLock();
+  }
+
+  const bytes = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes)) as T;
+}

@@ -43,6 +43,15 @@ test('public URL and IP validation blocks private, loopback, metadata, and obfus
   assert.equal(isPublicIp('::ffff:127.0.0.1'), false);
   assert.equal(isPublicIp('fe80::1'), false);
   assert.equal(isPublicIp('fd00::1'), false);
+  assert.equal(isPublicIp('2001:4860:4860::8888'), true);
+  assert.equal(isPublicIp('2001:db8::1'), false);
+  assert.equal(isPublicIp('2001:20::1'), false);
+  assert.equal(isPublicIp('2002:0808:0808::1'), false);
+  assert.equal(isPublicIp('3fff::1'), false);
+  assert.equal(isPublicIp('192.0.0.8'), false);
+  assert.equal(isPublicIp('192.0.2.1'), false);
+  assert.equal(isPublicIp('192.88.99.1'), false);
+  assert.equal(isPublicIp('198.18.0.1'), false);
 
   assert.equal(isPublicHostname('example.com'), true);
   assert.equal(isPublicHostname('localhost'), false);
