@@ -85,38 +85,63 @@ export function extractFilenameFromUrl(urlString: string, contentDisposition?: s
 }
 
 export function isPublicIp(ip: string): boolean {
-  const clean = ip.trim().toLowerCase().replace(/^\[|\]$/g, '');
+  const clean = ip.trim().toLowerCase().replace(/^\\[|\\]$/g, '');
   if (!clean) return false;
 
-  // IPv6 checks
   if (clean.includes(':')) {
-    if (clean === '::' || clean === '::1') return false;
+    // Only global-unicast IPv6 space is eligible. This rejects unspecified,
+    // loopback, link-local, unique-local, multicast, and other special ranges.
+    const parts = clean.split(':');
+    const first = Number.parseInt(parts[0] || '0', 16);
+    if (!Number.isFinite(first) || first < 0x2000 || first > 0x3fff) return false;
+
+    // Documentation, benchmarking, transition, and other special-purpose blocks.
+    const second = Number.parseInt(parts[1] || '0', 16);
+    if (first === 0x2001 && second <= 0x01ff) return false; // 2001::/23 special-purpose
+    if (first === 0x2001 && second === 0x0db8) return false; // documentation
+    if (first === 0x2002) return false; // 6to4 embeds an IPv4 address
+    if (first === 0x3fff && second <= 0x0fff) return false; // documentation (3fff::/20)
+
+    // IPv4-mapped IPv6 addresses must not bypass the IPv4 checks.
     if (clean.startsWith('::ffff:')) {
-      return isPublicIp(clean.slice('::ffff:'.length));
+      const mapped = clean.slice('::ffff:'.length);
+      if (mapped.includes('.')) return isPublicIp(mapped);
+      const groups = mapped.split(':');
+      if (groups.length === 2 && groups.every((part) => /^[0-9a-f]{1,4}$/.test(part))) {
+        const high = Number.parseInt(groups[0], 16);
+        const low = Number.parseInt(groups[1], 16);
+        return isPublicIp([
+          high >> 8, high & 255, low >> 8, low & 255,
+        ].join('.'));
+      }
+      return false;
     }
-    if (clean.startsWith('fc') || clean.startsWith('fd')) return false; // unique local
-    if (clean.startsWith('fe8') || clean.startsWith('fe9') || clean.startsWith('fea') || clean.startsWith('feb')) {
-      return false; // link-local
+
+    // IPv4-compatible and IPv4-translated forms are not accepted.
+    if (clean.startsWith('::') || clean.startsWith('64:ff9b:') || clean.startsWith('64:ff9b:1:')) {
+      return false;
     }
-    if (clean.startsWith('ff')) return false; // multicast
     return true;
   }
 
-  // IPv4 checks
   const octets = clean.split('.').map((p) => Number.parseInt(p, 10));
   if (octets.length !== 4 || octets.some((o) => !Number.isInteger(o) || o < 0 || o > 255)) {
     return false;
   }
-  const [a, b] = octets;
+  const [a, b, c] = octets;
   if (a === 0 || a === 10 || a === 127) return false;
-  if (a === 100 && b >= 64 && b <= 127) return false; // CGNAT
+  if (a === 100 && b >= 64 && b <= 127) return false; // shared address space
   if (a === 169 && b === 254) return false; // link-local & cloud metadata
-  if (a === 172 && b >= 16 && b <= 31) return false; // private
-  if (a === 192 && b === 168) return false; // private
-  if (a === 192 && b === 0 && (octets[2] === 0 || octets[2] === 2)) return false;
-  if (a === 198 && (b === 18 || b === 19 || (b === 51 && octets[2] === 100))) return false;
-  if (a === 203 && b === 0 && octets[2] === 113) return false;
-  if (a >= 224) return false; // multicast/reserved
+  if (a === 172 && b >= 16 && b <= 31) return false;
+  if (a === 192 && b === 168) return false;
+  if (a === 192 && b === 0 && c === 0) return false; // IETF protocol assignments
+  if (a === 192 && b === 0 && c === 2) return false; // documentation
+  if (a === 192 && b === 88 && c === 99) return false; // deprecated 6to4 relay
+  if (a === 192 && b === 168) return false;
+  if (a === 198 && (b === 18 || b === 19)) return false; // benchmarking
+  if (a === 198 && b === 51 && c === 100) return false; // documentation
+  if (a === 203 && b === 0 && c === 113) return false; // documentation
+  if (a >= 224) return false; // multicast and reserved
   return true;
 }
 
