@@ -97,8 +97,7 @@ export function isPublicIp(ip: string): boolean {
 
     // Documentation, benchmarking, transition, and other special-purpose blocks.
     const second = Number.parseInt(parts[1] || '0', 16);
-    if (first === 0x2001 && second <= 0x01ff) return false; // 2001::/23 special-purpose
-    if (first === 0x2001 && second === 0x0db8) return false; // documentation
+    if (first === 0x2001 && (second <= 0x01ff || second === 0x0db8)) return false; // special-purpose and documentation
     if (first === 0x2002) return false; // 6to4 embeds an IPv4 address
     if (first === 0x3fff && second <= 0x0fff) return false; // documentation (3fff::/20)
 
