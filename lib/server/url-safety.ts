@@ -118,7 +118,7 @@ export class RequestBodyTooLargeError extends Error {
 
 export async function readJsonBody<T>(request: Request, maxBytes = 16 * 1024): Promise<T> {
   const declaredLength = request.headers.get('content-length');
-  if (declaredLength && /^\\d+$/.test(declaredLength) && Number(declaredLength) > maxBytes) {
+  if (declaredLength && /^\d+$/.test(declaredLength) && Number(declaredLength) > maxBytes) {
     throw new RequestBodyTooLargeError();
   }
   if (!request.body) throw new Error('Request body is required.');
