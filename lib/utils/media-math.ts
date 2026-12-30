@@ -136,7 +136,6 @@ export function isPublicIp(ip: string): boolean {
   if (a === 192 && b === 0 && c === 0) return false; // IETF protocol assignments
   if (a === 192 && b === 0 && c === 2) return false; // documentation
   if (a === 192 && b === 88 && c === 99) return false; // deprecated 6to4 relay
-  if (a === 192 && b === 168) return false;
   if (a === 198 && (b === 18 || b === 19)) return false; // benchmarking
   if (a === 198 && b === 51 && c === 100) return false; // documentation
   if (a === 203 && b === 0 && c === 113) return false; // documentation
