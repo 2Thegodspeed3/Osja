@@ -20,6 +20,7 @@ export const INDEXABLE_STATIC_ROUTES: Array<{
   { path: '/tools', changeFrequency: 'weekly', priority: 0.9 },
   { path: '/categories', changeFrequency: 'weekly', priority: 0.8 },
   { path: '/about', changeFrequency: 'monthly', priority: 0.6 },
+  { path: '/support', changeFrequency: 'monthly', priority: 0.4 },
   { path: '/changelog', changeFrequency: 'weekly', priority: 0.6 },
   { path: '/privacy', changeFrequency: 'monthly', priority: 0.4 },
 ];
