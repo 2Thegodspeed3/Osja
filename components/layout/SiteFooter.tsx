@@ -96,6 +96,7 @@ export function SiteFooter() {
               <li><Link href="/changelog" className="transition-colors hover:text-[#F5F5F7]">{t.nav.changelog}</Link></li>
               <li><Link href="/privacy" className="transition-colors hover:text-[#F5F5F7]">{t.nav.privacy}</Link></li>
               <li><Link href="/settings" className="transition-colors hover:text-[#F5F5F7]">{t.nav.settings}</Link></li>
+              <li><Link href="/support" className="inline-flex items-center gap-1.5 text-[#A78BFA] transition-colors hover:text-[#F5F5F7]">{t.footer.support}</Link></li>
               <li>
                 <a
                   href={CREATOR_FACEBOOK_URL}

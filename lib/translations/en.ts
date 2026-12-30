@@ -110,6 +110,16 @@ export const en = {
     creatorBio:
       'Have feedback, a bug report, or a new tool idea? Reach out directly on Facebook.',
     contactFacebook: 'Contact on Facebook',
+    support: 'Support OSJA',
+  },
+  support: {
+    title: 'Support OSJA',
+    heading: 'Help keep OSJA free.',
+    body: 'OSJA is built to make useful digital tools accessible to everyone. Your voluntary support helps cover maintenance and gives us more room to improve the platform.',
+    scan: 'Scan to support OSJA',
+    recipient: 'ABA KHQR · MAKARA SOM',
+    note: 'Use ABA or another KHQR-supported banking app. Please check the recipient details in your banking app before confirming.',
+    thanks: 'Thank you for supporting independent development.',
   },
   changelog: {
     title: 'Changelog',
@@ -196,6 +206,7 @@ export const en = {
     legal: 'Info',
     rights: '© 2026 OSJA. Free to use, no account required.',
     contactFacebook: 'Contact on Facebook',
+    support: 'Support OSJA',
   },
 } as const;
 
